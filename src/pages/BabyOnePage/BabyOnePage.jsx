@@ -184,7 +184,7 @@ function BabyOnePage() {
               </p>
               <p className="baby-verse-reference">1 Samuel 1:27</p>
               <h1 className="baby-baptism-update">
-                Francis Noel Benann was baptized on November 28, 2026, surrounded by family and friends.
+                Francis Noel Benann was baptized on November 28, 2026, at St. Elizabeth Ann Seton Catholic Church in Bothell, Washington, surrounded by family and friends.
               </h1>
               {ENABLE_INVITE_FEATURE && (
                 <>

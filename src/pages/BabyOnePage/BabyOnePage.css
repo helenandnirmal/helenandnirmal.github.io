@@ -85,7 +85,7 @@
 
 .baby-heading .baby-baptism-update {
   color: rgba(38, 86, 76, 0.85);
-  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-size: clamp(1.5rem, 3.5vw, 2.5rem);
   font-weight: 600;
   line-height: 1.15;
   margin: 0.75rem 0 1.5rem;
