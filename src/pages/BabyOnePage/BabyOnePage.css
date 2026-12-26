@@ -10,7 +10,6 @@
 }
 
 .rsvp-form {
-  font: 1.25rem;
   scroll-margin-top: 1rem;
 }
 
@@ -84,10 +83,11 @@
   letter-spacing: 1px;
 }
 
-.baby-baptism-update {
+.baby-heading .baby-baptism-update {
   color: rgba(38, 86, 76, 0.85);
-  font-size: 1.125rem;
+  font-size: clamp(2rem, 5vw, 3.5rem);
   font-weight: 600;
+  line-height: 1.15;
   margin: 0.75rem 0 1.5rem;
 }
 
@@ -99,7 +99,8 @@
   text-transform: uppercase;
 }
 
-.baby-heading h1 {
+.baby-heading h1,
+.baby-heading h2 {
   font-size: clamp(2rem, 5vw, 3.5rem);
   line-height: 1.15;
   margin: 0;

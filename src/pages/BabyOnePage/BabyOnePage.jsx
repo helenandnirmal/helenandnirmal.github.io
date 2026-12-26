@@ -183,11 +183,15 @@ function BabyOnePage() {
                 "For this child I prayed; <br />and the Lord has granted me my petition which I made to Him."
               </p>
               <p className="baby-verse-reference">1 Samuel 1:27</p>
-              <p className="baby-baptism-update">
+              <h1 className="baby-baptism-update">
                 Francis Noel Benann was baptized on November 28, 2026, surrounded by family and friends.
-              </p>
-            <p className="baby-eyebrow">Celebrating the baptism of</p>
-            <h1>Baptism of Francis Noel Benann</h1>
+              </h1>
+              {ENABLE_INVITE_FEATURE && (
+                <>
+                  <p className="baby-eyebrow">Celebrating the baptism of</p>
+                  <h2>Baptism of Francis Noel Benann</h2>
+                </>
+              )}
           </header>
 
           {ENABLE_INVITE_FEATURE && (
