@@ -4,6 +4,7 @@ import './BabyOnePage.css'
 
 const API_URL = import.meta.env.VITE_INVITE_API_URL ||
   'https://script.google.com/macros/s/AKfycbyeYsNBAgQ3KP7ARDkAfaMSqApJFzTclnpdUbqJgXjs7UCGZeh8gmD8KRmcTwS8eLQ/exec'
+const ENABLE_INVITE_FEATURE = false
 
 function BabyOnePage() {
   const [firstName, setFirstName] = useState('')
@@ -182,124 +183,131 @@ function BabyOnePage() {
                 "For this child I prayed; <br />and the Lord has granted me my petition which I made to Him."
               </p>
               <p className="baby-verse-reference">1 Samuel 1:27</p>
-            <p className="baby-eyebrow">You are invited to celebrate the</p>
+              <p className="baby-baptism-update">
+                Francis Noel Benann was baptized on November 28, 2026, surrounded by family and friends.
+              </p>
+            <p className="baby-eyebrow">Celebrating the baptism of</p>
             <h1>Baptism of Francis Noel Benann</h1>
           </header>
 
-          <section className="invite-panel" aria-labelledby="invite-heading">
-            <h2 id="invite-heading">Find your invitation</h2>
-            <form className="invite-form" onSubmit={handleLookup}>
-              <label>
-                Enter your First Name
-                <input
-                  type="text"
-                  value={firstName}
-                  onChange={(event) => setFirstName(event.target.value)}
-                  readOnly={Boolean(invite)}
-                  required
-                />
-              </label>
+          {ENABLE_INVITE_FEATURE && (
+            <>
+              <section className="invite-panel" aria-labelledby="invite-heading">
+                <h2 id="invite-heading">Find your invitation</h2>
+                <form className="invite-form" onSubmit={handleLookup}>
+                  <label>
+                    Enter your First Name
+                    <input
+                      type="text"
+                      value={firstName}
+                      onChange={(event) => setFirstName(event.target.value)}
+                      readOnly={Boolean(invite)}
+                      required
+                    />
+                  </label>
 
-              <label>
-                Enter the passcode provided by Helen & Nirmal
-                <input
-                  type="password"
-                  value={passcode}
-                  onChange={(event) => setPasscode(event.target.value)}
-                  readOnly={Boolean(invite)}
-                  required
-                />
-              </label>
+                  <label>
+                    Enter the passcode provided by Helen & Nirmal
+                    <input
+                      type="password"
+                      value={passcode}
+                      onChange={(event) => setPasscode(event.target.value)}
+                      readOnly={Boolean(invite)}
+                      required
+                    />
+                  </label>
 
-              {!invite && (
-                <button type="submit" className="baby-submit" disabled={isLookingUp}>
-                  {isLookingUp ? 'Looking up...' : 'Find invitation'}
-                </button>
+                  {!invite && (
+                    <button type="submit" className="baby-submit" disabled={isLookingUp}>
+                      {isLookingUp ? 'Looking up...' : 'Find invitation'}
+                    </button>
+                  )}
+                </form>
+
+                {lookupState === 'error' && (
+                  <p className="form-message form-message-error" role="alert">Trouble finding the invite! Please contact Helen & Nirmal.</p>
+                )}
+              </section>
+
+              {invite && (
+                <form ref={rsvpFormRef} className="rsvp-form rsvp-form-reveal" onSubmit={handleSubmit}>
+                  <EventSection
+                    title="Baptism Ceremony on November 28, 2026 at 11am"
+                    details={[
+                      <strong key="baptism-church">St. Elizabeth Ann Seton Catholic Church</strong>,
+                      '2316 180th St SE, Bothell, WA 98012',
+                    ]}
+                  >
+                    <RsvpList
+                      people={invite.people}
+                      responses={responses}
+                      eventName="baptismRsvp"
+                      disabled={isSubmitting}
+                      onChange={updateResponse}
+                    />
+                  </EventSection>
+
+                  <EventSection
+                    title="Lunch Reception on November 28, 2026 at 1pm"
+                    details={[
+                      <strong key="baptism-church">The Villas at Beardslee</strong>,
+                      '19121 112th Ave NE, Bothell, WA 98011',
+                      'Street parking is available, as well as parking next to the nearby retail shops.',
+                      'Please look up Nirmal Benann or Helen Dominic in the intercom directory. Once the building door is unlocked, proceed to the 3rd floor.',
+                    ]}
+                  >
+                    <RsvpList
+                      people={invite.people}
+                      responses={responses}
+                      eventName="receptionRsvp"
+                      disabled={isSubmitting}
+                      onChange={updateResponse}
+                    />
+                  </EventSection>
+
+                  <p className="gift-note">
+                    With love, we kindly request no gifts. <br />Your presence and blessings are what matter most to us.
+                  </p>
+
+                  <button
+                    type="submit"
+                    className="baby-submit baby-submit-confirm"
+                    disabled={isSubmitting || !hasResponsesToSubmit}
+                  >
+                    {isSubmitting ? 'Saving RSVP...' : 'Submit RSVP'}
+                  </button>
+
+                  <div className="rsvp-secondary-actions">
+                    <button
+                      type="button"
+                      className="baby-submit baby-submit-secondary"
+                      onClick={() => {
+                        setEmailState('idle')
+                        setIsEmailDialogOpen(true)
+                      }}
+                      disabled={isSubmitting}
+                    >
+                      Email me these details
+                    </button>
+                  </div>
+
+                  {submitState === 'success' && (
+                    <p ref={submitMessageRef} className="form-message form-message-success" role="status">
+                      Your RSVP has been saved.
+                    </p>
+                  )}
+                  {submitState === 'error' && (
+                    <p ref={submitMessageRef} className="form-message form-message-error" role="alert">
+                      We could not save your RSVP. Please try again or contact Helen & Nirmal.
+                    </p>
+                  )}
+                </form>
               )}
-            </form>
-
-            {lookupState === 'error' && (
-              <p className="form-message form-message-error" role="alert">Trouble finding the invite! Please contact Helen & Nirmal.</p>
-            )}
-          </section>
-
-          {invite && (
-            <form ref={rsvpFormRef} className="rsvp-form rsvp-form-reveal" onSubmit={handleSubmit}>
-              <EventSection
-                title="Baptism Ceremony on November 28, 2026 at 11am"
-                details={[
-                  <strong key="baptism-church">St. Elizabeth Ann Seton Catholic Church</strong>,
-                  '2316 180th St SE, Bothell, WA 98012',
-                ]}
-              >
-                <RsvpList
-                  people={invite.people}
-                  responses={responses}
-                  eventName="baptismRsvp"
-                  disabled={isSubmitting}
-                  onChange={updateResponse}
-                />
-              </EventSection>
-
-              <EventSection
-                title="Lunch Reception on November 28, 2026 at 1pm"
-                details={[
-                  <strong key="baptism-church">The Villas at Beardslee</strong>,
-                  '19121 112th Ave NE, Bothell, WA 98011',
-                  'Street parking is available, as well as parking next to the nearby retail shops.',
-                  'Please look up Nirmal Benann or Helen Dominic in the intercom directory. Once the building door is unlocked, proceed to the 3rd floor.',
-                ]}
-              >
-                <RsvpList
-                  people={invite.people}
-                  responses={responses}
-                  eventName="receptionRsvp"
-                  disabled={isSubmitting}
-                  onChange={updateResponse}
-                />
-              </EventSection>
-
-              <p className="gift-note">
-                With love, we kindly request no gifts. <br />Your presence and blessings are what matter most to us.
-              </p>
-
-              <button
-                type="submit"
-                className="baby-submit baby-submit-confirm"
-                disabled={isSubmitting || !hasResponsesToSubmit}
-              >
-                {isSubmitting ? 'Saving RSVP...' : 'Submit RSVP'}
-              </button>
-
-              <div className="rsvp-secondary-actions">
-                <button
-                  type="button"
-                  className="baby-submit baby-submit-secondary"
-                  onClick={() => {
-                    setEmailState('idle')
-                    setIsEmailDialogOpen(true)
-                  }}
-                  disabled={isSubmitting}
-                >
-                  Email me these details
-                </button>
-              </div>
-
-              {submitState === 'success' && (
-                <p ref={submitMessageRef} className="form-message form-message-success" role="status">
-                  Your RSVP has been saved.
-                </p>
-              )}
-              {submitState === 'error' && (
-                <p ref={submitMessageRef} className="form-message form-message-error" role="alert">
-                  We could not save your RSVP. Please try again or contact Helen & Nirmal.
-                </p>
-              )}
-            </form>
+            </>
           )}
         </div>
 
-        {isEmailDialogOpen && (
+        {ENABLE_INVITE_FEATURE && isEmailDialogOpen && (
           <div className="email-dialog-backdrop" onMouseDown={() => setIsEmailDialogOpen(false)}>
             <section
               ref={emailDialogRef}
